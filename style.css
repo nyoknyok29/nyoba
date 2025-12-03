@@ -1,0 +1,480 @@
+/* Import Fonts dari Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Cormorant+Garamond:wght@600;700&display=swap');
+
+:root {
+    --primary-color: #b8860b; /* Rose Gold/Goldenrod Accent */
+    --secondary-color: #222; /* Dark/Black */
+    --text-dark: #333;
+    --text-light: #fff;
+    --bg-light: #fff;
+    --bg-dark: #f0f0f0; /* Light Gray Background */
+    --transition: all 0.3s ease;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    text-decoration: none;
+    outline: none;
+    border: none;
+}
+
+html {
+    scroll-behavior: smooth;
+    font-size: 62.5%; 
+}
+
+body {
+    background-color: var(--bg-dark);
+    font-family: 'Montserrat', sans-serif;
+    color: var(--text-dark);
+}
+
+/* -------------------- Header & Navigasi -------------------- */
+.header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    background: var(--bg-light);
+    box-shadow: 0 0.2rem 0.5rem rgba(0, 0, 0, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.5rem 7%;
+    z-index: 1000;
+}
+
+.logo {
+    font-size: 3.5rem;
+    font-weight: 700;
+    color: var(--secondary-color);
+    font-family: 'Cormorant Garamond', serif;
+    letter-spacing: 2px;
+}
+
+.navbar a {
+    font-size: 1.6rem;
+    padding: 0 1.5rem;
+    color: var(--text-dark);
+    transition: var(--transition);
+}
+
+.navbar a:hover {
+    color: var(--primary-color);
+}
+
+.icons i, .menu-toggle i {
+    font-size: 2.2rem;
+    color: var(--secondary-color);
+    margin-left: 1.5rem;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.menu-toggle {
+    display: none; 
+}
+
+/* -------------------- Hero Section -------------------- */
+.home {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    /* Ganti dengan gambar model fashion dari Unsplash */
+    background: url('images/hero-fashion.jpg') no-repeat; 
+    background-size: cover;
+    background-position: center;
+    padding: 10rem 7% 0;
+    position: relative;
+}
+
+.home::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.2); 
+}
+
+.home .content {
+    max-width: 60rem;
+    position: relative; 
+}
+
+.home .content h1 {
+    font-size: 6.5rem;
+    color: var(--secondary-color);
+    font-family: 'Cormorant Garamond', serif;
+    line-height: 1.1;
+    margin-bottom: 2rem;
+    text-shadow: 2px 2px 4px rgba(255, 255, 255, 0.7);
+}
+
+.home .content p {
+    font-size: 1.8rem;
+    color: var(--text-dark);
+    padding: 1rem 0;
+    line-height: 1.6;
+}
+
+.btn {
+    margin-top: 2rem;
+    display: inline-block;
+    padding: 1.2rem 3.5rem;
+    font-size: 1.7rem;
+    color: var(--text-light);
+    background: var(--secondary-color);
+    border: 2px solid var(--secondary-color);
+    border-radius: 0.5rem;
+    font-weight: 600;
+    transition: var(--transition);
+    text-transform: uppercase;
+}
+
+.btn:hover {
+    background: var(--primary-color);
+    border-color: var(--primary-color);
+    letter-spacing: 0.1rem;
+}
+
+/* -------------------- General Sections Styling -------------------- */
+section {
+    padding: 8rem 7%;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 4rem;
+    font-family: 'Cormorant Garamond', serif;
+    color: var(--secondary-color);
+    margin-bottom: 5rem;
+}
+
+.section-title::after {
+    content: '';
+    display: block;
+    width: 8rem;
+    height: 0.3rem;
+    background: var(--primary-color);
+    margin: 1rem auto 0;
+    border-radius: 0.2rem;
+}
+
+/* -------------------- Products/New Arrival Section -------------------- */
+.product-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(30rem, 1fr));
+    gap: 4rem;
+}
+
+.product-card {
+    background: var(--bg-light);
+    border-radius: 1rem;
+    box-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.08);
+    padding: 2.5rem;
+    text-align: center;
+    overflow: hidden;
+    transition: var(--transition);
+    border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.product-card:hover {
+    transform: translateY(-1rem);
+    box-shadow: 0 1rem 2.5rem rgba(0, 0, 0, 0.15);
+}
+
+.product-card .image-box img {
+    height: 35rem;
+    width: 100%;
+    object-fit: cover;
+    border-radius: 0.5rem;
+    margin-bottom: 2rem;
+}
+
+.product-card h3 {
+    font-size: 2.2rem;
+    color: var(--secondary-color);
+    font-family: 'Cormorant Garamond', serif;
+    margin-bottom: 1rem;
+}
+
+.product-card p {
+    font-size: 1.5rem;
+    color: #555;
+    margin-bottom: 2rem;
+    height: 4.5rem;
+    overflow: hidden;
+}
+
+.product-card .price {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--primary-color);
+    margin-bottom: 2rem;
+}
+
+.product-card .actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.product-card .cart-btn {
+    flex-grow: 1;
+    margin-right: 1.5rem;
+    background: var(--secondary-color);
+    color: var(--text-light);
+    padding: 1.2rem;
+    border-radius: 0.5rem;
+    font-size: 1.6rem;
+    font-weight: 600;
+    transition: var(--transition);
+}
+
+.product-card .cart-btn:hover {
+    background: var(--primary-color);
+}
+
+.product-card .like-btn {
+    font-size: 2.4rem;
+    color: #ccc;
+    cursor: pointer;
+    padding: 0.5rem;
+    transition: var(--transition);
+}
+
+.product-card .like-btn.liked {
+    color: #ff3366; 
+}
+
+.product-card .like-btn:hover {
+    color: var(--primary-color);
+    transform: scale(1.1);
+}
+
+/* -------------------- Categories Section -------------------- */
+.categories {
+    background-color: var(--bg-dark);
+}
+
+.category-container {
+    display: flex;
+    justify-content: space-around;
+    gap: 3rem;
+    flex-wrap: wrap;
+}
+
+.category-card {
+    position: relative;
+    max-width: 35rem;
+    overflow: hidden;
+    border-radius: 1rem;
+    box-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.1);
+    transition: var(--transition);
+}
+
+.category-card:hover {
+    transform: scale(1.03);
+}
+
+.category-card img {
+    width: 100%;
+    height: 40rem;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.category-card:hover img {
+    transform: scale(1.05);
+}
+
+.category-card h3 {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(255, 255, 255, 0.85);
+    padding: 1rem 2rem;
+    border-radius: 0.5rem;
+    font-size: 2rem;
+    color: var(--secondary-color);
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 700;
+}
+
+/* -------------------- Footer -------------------- */
+.footer {
+    background: var(--secondary-color);
+    text-align: center;
+    padding: 4rem 7%;
+}
+
+.footer-logo {
+    font-size: 3.5rem;
+    font-weight: 700;
+    color: var(--text-light);
+    font-family: 'Cormorant Garamond', serif;
+    margin-bottom: 1.5rem;
+}
+
+.footer p {
+    font-size: 1.5rem;
+    color: rgba(255, 255, 255, 0.8);
+    margin-bottom: 2rem;
+}
+
+.footer .social-icons a {
+    color: var(--text-light);
+    font-size: 2.5rem;
+    margin: 0 1.2rem;
+    transition: var(--transition);
+}
+
+.footer .social-icons a:hover {
+    color: var(--primary-color);
+}
+
+.copyright {
+    font-size: 1.4rem;
+    color: rgba(255, 255, 255, 0.6);
+    padding-top: 2rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* -------------------- Bottom Buy Button (Mobile Only) -------------------- */
+.bottom-buy-btn {
+    position: fixed;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #25D366; 
+    color: white;
+    padding: 1.5rem 3rem;
+    border-radius: 5rem;
+    font-size: 1.8rem;
+    font-weight: 600;
+    z-index: 999;
+    box-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.3);
+    display: none; 
+    align-items: center;
+    gap: 1rem;
+    animation: pulse 1.5s infinite; 
+    text-transform: uppercase;
+}
+
+/* -------------------- Animasi (Keyframes) -------------------- */
+@keyframes slideInFromLeft {
+    0% { transform: translateX(-100px); opacity: 0; }
+    100% { transform: translateX(0); opacity: 1; }
+}
+
+.animate-text {
+    animation: slideInFromLeft 1s ease-out backwards;
+}
+
+.animate-text.delay-1 {
+    animation-delay: 0.5s;
+}
+
+@keyframes fadeIn {
+    0% { opacity: 0; transform: translateY(30px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
+/* Ini akan dikontrol oleh Javascript untuk Scroll Reveal */
+.fade-in, .slide-up {
+    opacity: 0; 
+    transition: opacity 1s ease-out, transform 1s ease-out;
+}
+
+.fade-in.animated {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.fade-in.delay-2 {
+    transition-delay: 0.2s; 
+}
+
+.fade-in.delay-3 {
+    transition-delay: 0.4s;
+}
+
+.slide-up.animated {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+@keyframes pulse {
+    0% { transform: translateX(-50%) scale(1); box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); }
+    70% { transform: translateX(-50%) scale(1.05); box-shadow: 0 0 0 15px rgba(37, 211, 102, 0); }
+    100% { transform: translateX(-50%) scale(1); box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+}
+
+/* -------------------- Media Queries (Responsif) -------------------- */
+
+@media (max-width: 991px) {
+    html {
+        font-size: 55%;
+    }
+    .header {
+        padding: 1.5rem 3%;
+    }
+    section {
+        padding: 6rem 3%;
+    }
+    .home .content h1 {
+        font-size: 5rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .menu-toggle {
+        display: block; 
+    }
+
+    .navbar {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: var(--bg-light);
+        border-top: 0.1rem solid var(--primary-color);
+        clip-path: polygon(0 0, 100% 0, 100% 0, 0 0); 
+        transition: clip-path 0.3s ease-out;
+        display: flex;
+        flex-direction: column;
+        text-align: center;
+        padding-bottom: 1rem;
+    }
+
+    .navbar.active {
+        clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); 
+    }
+
+    .navbar a {
+        display: block;
+        margin: 1rem;
+        padding: 1rem;
+        border: 1px solid var(--primary-color);
+    }
+    
+    .category-card img {
+        height: 30rem; 
+    }
+
+    /* Tampilkan Bottom Buy Button */
+    .bottom-buy-btn {
+        display: flex; 
+    }
+
+    /* Sembunyikan ikon yang tidak terlalu penting di mobile */
+    .icons #search-btn {
+        display: none;
+    }
+}
